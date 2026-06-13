@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(255,255,255,0.1);
+      filter: blur(120px);
+      top: -100px;
+      left: -100px;
+      border-radius: 50%;
+    }
+
+    .container {
+      display: flex;
+      width: 900px;
+      height: 520px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease;
+    }
+
+    .left {
+      flex: 1;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .left::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      bottom: -50px;
+      right: -50px;
+    }
+
+    .left h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .left p {
+      font-size: 14px;
+      opacity: 0.9;
+      max-width: 250px;
+    }
+
+    .right {
+      flex: 1;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      margin-bottom: 25px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    /* Floating Input */
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 12px 14px 40px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 14px;
+    }
+
+    .input-group input:focus {
+      border-color: #6a11cb;
+      box-shadow: 0 0 10px rgba(106,17,203,0.2);
+    }
+
+    .file-input input {
+      padding-left: 10px;
+      border: 2px dashed #ccc;
+      background: #fafafa;
+      cursor: pointer;
+    }
+
+    .file-input input:hover {
+      border-color: #6a11cb;
+    }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .login-link {
+      margin-top: 18px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .login-link a {
+      color: #6a11cb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        flex-direction: column;
+        height: auto;
+        width: 90%;
+      }
+
+      .left {
+        padding: 25px;
+      }
+
+      .right {
+        padding: 25px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="left">
+      <h1>Welcome Hero </h1>
+      <p>Create your account and start like a pro.</p>
+    </div>
+
+    <div class="right">
+      <h2>Create Account</h2>
+
+      <form action="/register" method="post" enctype="multipart/form-data">
+
+        <div class="input-group">
+          <i class="fa fa-user"></i>
+          <input type="text" name="name" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <div class="input-group file-input">
+          <input type="file" name="file">
+        </div>
+
+        <button type="submit">Create Account</button>
+
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="/login">Login</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

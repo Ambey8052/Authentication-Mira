@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(255,255,255,0.1);
+      filter: blur(120px);
+      top: -100px;
+      left: -100px;
+      border-radius: 50%;
+    }
+
+    .container {
+      display: flex;
+      width: 900px;
+      height: 520px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease;
+    }
+
+    /* Left */
+    .left {
+      flex: 1;
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .left::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      bottom: -50px;
+      left: -50px;
+    }
+
+    .left h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .left p {
+      font-size: 14px;
+      opacity: 0.9;
+      max-width: 250px;
+    }
+
+
+    .right {
+      flex: 1;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      margin-bottom: 25px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .alert {
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #e8fff0;
+      color: #16794c;
+      border: 1px solid #b7efcc;
+    }
+
+  
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 12px 14px 40px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    .input-group input:focus {
+      border-color: #6a11cb;
+      box-shadow: 0 0 10px rgba(106,17,203,0.2);
+    }
+
+   
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #888;
+    }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .extra-links a {
+      text-decoration: none;
+      color: #6a11cb;
+      font-weight: 500;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .register-link {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: #6a11cb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 90%;
+        height: auto;
+      }
+
+      .left, .right {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="left">
+      <h1>Welcome Back </h1>
+      <p>Login to continue to your account.</p>
+    </div>
+
+    <div class="right">
+      <h2>Login</h2>
+
+      <% if (typeof msg !== 'undefined') { %>
+        <div class="alert"><%= msg %></div>
+      <% } %>
+
+      <form action="/login" method="post">
+
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="password" name="password" placeholder="Password" required>
+          <i class="fa fa-eye toggle-password" onclick="togglePassword()"></i>
+        </div>
+
+        <button type="submit">Login</button>
+
+      </form>
+
+      <div class="extra-links">
+        <a href="#">Forgot Password?</a>
+        <a href="/register">Create Account</a>
+      </div>
+
+      <div class="register-link">
+        Don't have an account? <a href="/register">Register</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function togglePassword() {
+      const password = document.getElementById("password");
+      if (password.type === "password") {
+        password.type = "text";
+      } else {
+        password.type = "password";
+      }
+    }
+  </script>
+
+</body>
+</html>
